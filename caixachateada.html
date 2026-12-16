@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caixa Chateada - Tiny Tacos & Despacito Pill</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #b898b0 0%, #b898b0 66%, #efc8ea 66%, #efc8ea 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 360px;
+      height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.15));
+    }
+
+    .pill-group {
+      transform-origin: 185px 150px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .scene:hover .pill-group {
+      transform: translateY(-6px) rotate(2deg);
+    }
+
+    .scene.annoyed .pill-group {
+      animation: bouncePill 0.45s ease;
+    }
+
+    .box-group {
+      transform-origin: 185px 280px;
+      transition: transform 0.2s ease;
+    }
+
+    .scene.annoyed .box-group {
+      animation: shakeBox 0.4s ease;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-1.5deg); }
+      40% { transform: translateX(7px) rotate(1.5deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    @keyframes bouncePill {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-16px) scale(1.03); }
+      70% { transform: translateY(3px); }
+    }
+
+    .hud {
+      margin-top: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      color: #3a2e39;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .speech {
+      position: absolute;
+      top: 8px;
+      right: -10px;
+      background: #ffffff;
+      color: #222;
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .speech.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene" id="scene" title="Clica para irritar a caixa!">
+    <div class="speech" id="speech">Hmph!</div>
+
+    <svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg">
+      <g class="pill-group">
+        <path d="M 152 135 Q 130 145 120 155" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M 222 135 Q 245 145 255 155" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+        <defs>
+          <clipPath id="pillClip">
+            <rect x="150" y="12" width="74" height="175" rx="37" ry="37" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#pillClip)">
+          <rect x="150" y="12" width="74" height="100" fill="#ffe766" />
+          <rect x="160" y="22" width="12" height="75" rx="6" fill="#fff5b8" opacity="0.75" />
+          <rect x="150" y="112" width="74" height="80" fill="#ea6657" />
+        </g>
+
+        <path d="M 172 62 Q 180 46 188 62" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M 196 62 Q 204 46 212 62" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M 162 76 C 172 108, 212 108, 222 76" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+      </g>
+
+      <g class="box-group">
+        <line x1="168" y1="365" x2="168" y2="412" stroke="#111" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="176" cy="413" rx="14" ry="5.5" fill="#111" />
+
+        <line x1="230" y1="365" x2="230" y2="405" stroke="#111" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="239" cy="406" rx="14" ry="5.5" fill="#111" />
+
+        <polygon points="82,175 162,175 162,210 82,210" fill="#6aa5ad" />
+
+        <g transform="translate(88, 136)">
+          <path d="M 4 42 C 4 8, 68 8, 68 42 Z" fill="#d9a166" stroke="#3d2610" stroke-width="2"/>
+          <path d="M 14 16 Q 22 8 30 14 Q 38 7 46 14 Q 54 9 60 18" stroke="#4d7a2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="28" cy="24" r="2.2" fill="#111"/>
+          <circle cx="44" cy="24" r="2.2" fill="#111"/>
+          <path d="M 25 35 Q 36 28 49 35 Z" fill="#fff" stroke="#111" stroke-width="2"/>
+        </g>
+
+        <g transform="translate(152, 144)">
+          <path d="M 2 38 C 2 8, 60 8, 60 38 Z" fill="#d9a166" stroke="#3d2610" stroke-width="2"/>
+          <path d="M 10 15 Q 20 8 30 14 Q 40 8 50 15" stroke="#4d7a2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="22" cy="22" r="2.2" fill="#111"/>
+          <circle cx="38" cy="22" r="2.2" fill="#111"/>
+          <line x1="22" y1="30" x2="36" y2="29" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <g transform="translate(206, 138)">
+          <path d="M 4 40 C 4 8, 66 8, 66 40 Z" fill="#d9a166" stroke="#3d2610" stroke-width="2"/>
+          <path d="M 12 16 Q 22 7 34 13 Q 46 7 58 17" stroke="#4d7a2c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="23" r="2.2" fill="#111"/>
+          <circle cx="40" cy="23" r="2.2" fill="#111"/>
+          <line x1="22" y1="32" x2="38" y2="29" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <rect x="74" y="175" width="88" height="192" fill="#76b4bd" />
+        <rect x="162" y="175" width="142" height="192" fill="#9bd9e2" />
+        <polygon points="162,175 304,175 280,252 194,252" fill="#ffffff" />
+
+        <text x="118" y="232" text-anchor="middle" fill="#a8e8f0" font-family="Impact, Arial Black, sans-serif" font-size="27" letter-spacing="1">TINY</text>
+        <text x="118" y="260" text-anchor="middle" fill="#a8e8f0" font-family="Impact, Arial Black, sans-serif" font-size="25" letter-spacing="0.5">TACOS</text>
+
+        <polygon points="118,274 125,288 140,285 133,299 144,310 129,314 130,329 118,320 106,329 107,314 92,310 103,299 96,285 111,288" fill="#f7cf28" />
+
+        <g id="boxFace">
+          <line id="browL" x1="194" y1="268" x2="232" y2="274" stroke="#111" stroke-width="4.5" stroke-linecap="round" />
+          <line id="browR" x1="242" y1="274" x2="288" y2="266" stroke="#111" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="215" cy="279" r="3.8" fill="#111" />
+          <circle cx="261" cy="278" r="3.8" fill="#111" />
+          <line id="mouth" x1="198" y1="318" x2="282" y2="316" stroke="#111" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hud" id="statusText">Clica na caixa chateada para interagir</div>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const speech = document.getElementById('speech');
+    const statusText = document.getElementById('statusText');
+    const mouth = document.getElementById('mouth');
+
+    const frases = [
+      "Hmph!",
+      "Pára de clicar!",
+      "Não tem graça...",
+      "Deixa-nos em paz!",
+      "Sério?! Outra vez?",
+      "Grrr..."
+    ];
+
+    let clicks = 0;
+    let timer;
+
+    scene.addEventListener('click', () => {
+      clicks++;
+      scene.classList.remove('annoyed');
+      void scene.offsetWidth;
+      scene.classList.add('annoyed');
+
+      const frase = frases[(clicks - 1) % frases.length];
+      speech.textContent = frase;
+      speech.classList.add('show');
+
+      mouth.setAttribute('y1', '322');
+      mouth.setAttribute('y2', '320');
+
+      statusText.textContent = `Nível de irritação: ${clicks}x`;
+
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        speech.classList.remove('show');
+        mouth.setAttribute('y1', '318');
+        mouth.setAttribute('y2', '316');
+      }, 1400);
+    });
+  </script>
+</body>
+</html>
