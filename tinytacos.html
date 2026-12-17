@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brincar com os Tiny Tacos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #b898b0 0%, #b898b0 66%, #efc8ea 66%, #efc8ea 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 380px;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.15));
+    }
+
+    .taco {
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .taco:hover {
+      filter: brightness(1.06);
+    }
+
+    .taco-1 { transform-origin: 124px 160px; }
+    .taco-2 { transform-origin: 182px 165px; }
+    .taco-3 { transform-origin: 239px 160px; }
+
+    .taco.popped.taco-1 {
+      transform: translateY(-48px) rotate(-10deg) scale(1.08);
+    }
+    .taco.popped.taco-2 {
+      transform: translateY(-54px) rotate(3deg) scale(1.08);
+    }
+    .taco.popped.taco-3 {
+      transform: translateY(-48px) rotate(12deg) scale(1.08);
+    }
+
+    .taco.spin {
+      animation: tacoFlip 0.55s ease;
+    }
+
+    @keyframes tacoFlip {
+      0% { transform: translateY(-48px) rotate(0deg) scale(1.1); }
+      50% { transform: translateY(-85px) rotate(180deg) scale(1.15); }
+      100% { transform: translateY(-48px) rotate(360deg) scale(1.08); }
+    }
+
+    .pill-group {
+      transform-origin: 185px 150px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pill-group:hover {
+      transform: translateY(-5px);
+    }
+
+    .box-group {
+      transform-origin: 185px 280px;
+    }
+
+    .box-shake {
+      animation: shakeBox 0.35s ease;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .speech {
+      position: absolute;
+      top: 12px;
+      background: #ffffff;
+      color: #222;
+      padding: 8px 16px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .speech.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    button {
+      background: #ffffff;
+      border: 2px solid #76b4bd;
+      color: #2c4a4e;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #76b4bd;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #4a3948;
+      font-weight: 600;
+      background: rgba(255,255,255,0.6);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene" id="scene">
+    <div class="speech" id="speech">Olá! Somos os Tiny Tacos!</div>
+
+    <svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg">
+      <!-- Despacito Pill -->
+      <g class="pill-group" id="pill">
+        <path d="M 152 135 Q 130 145 120 155" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M 222 135 Q 245 145 255 155" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+        <defs>
+          <clipPath id="pillClip">
+            <rect x="150" y="12" width="74" height="175" rx="37" ry="37" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#pillClip)">
+          <rect x="150" y="12" width="74" height="100" fill="#ffe766" />
+          <rect x="160" y="22" width="12" height="75" rx="6" fill="#fff5b8" opacity="0.75" />
+          <rect x="150" y="112" width="74" height="80" fill="#ea6657" />
+        </g>
+
+        <path d="M 172 62 Q 180 46 188 62" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M 196 62 Q 204 46 212 62" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        <path d="M 162 76 C 172 108, 212 108, 222 76" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+      </g>
+
+      <!-- Pernas da caixa -->
+      <g class="box-group" id="boxGroup">
+        <line x1="168" y1="365" x2="168" y2="412" stroke="#111" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="176" cy="413" rx="14" ry="5.5" fill="#111" />
+
+        <line x1="230" y1="365" x2="230" y2="405" stroke="#111" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="239" cy="406" rx="14" ry="5.5" fill="#111" />
+
+        <!-- Interior escuro da caixa -->
+        <polygon points="82,175 304,175 304,215 82,215" fill="#5b939b" />
+
+        <!-- Taco 1 (Esquerda) -->
+        <g class="taco taco-1" id="taco1" data-name="Taco 1">
+          <g transform="translate(88, 136)">
+            <path d="M 4 44 C 4 6, 68 6, 68 44 Z" fill="#d9a166" stroke="#3d2610" stroke-width="2.2"/>
+            <!-- Queijo / Tomate / Alface -->
+            <circle cx="20" cy="14" r="3.5" fill="#e53935"/>
+            <circle cx="48" cy="14" r="3.5" fill="#fdd835"/>
+            <path d="M 12 17 Q 22 8 30 15 Q 38 7 46 15 Q 54 9 61 19" stroke="#4d7a2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Olhos e boca -->
+            <circle cx="28" cy="25" r="2.5" fill="#111"/>
+            <circle cx="44" cy="25" r="2.5" fill="#111"/>
+            <path class="taco-mouth" d="M 25 36 Q 36 29 49 36 Z" fill="#fff" stroke="#111" stroke-width="2"/>
+          </g>
+        </g>
+
+        <!-- Taco 2 (Meio) -->
+        <g class="taco taco-2" id="taco2" data-name="Taco 2">
+          <g transform="translate(152, 142)">
+            <path d="M 2 42 C 2 6, 60 6, 60 42 Z" fill="#d9a166" stroke="#3d2610" stroke-width="2.2"/>
+            <circle cx="18" cy="13" r="3" fill="#fdd835"/>
+            <circle cx="42" cy="13" r="3" fill="#e53935"/>
+            <path d="M 10 16 Q 20 8 30 15 Q 40 8 50 16" stroke="#4d7a2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="22" cy="24" r="2.5" fill="#111"/>
+            <circle cx="38" cy="24" r="2.5" fill="#111"/>
+            <path class="taco-mouth" d="M 22 32 Q 30 32 37 31" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Taco 3 (Direita) -->
+        <g class="taco taco-3" id="taco3" data-name="Taco 3">
+          <g transform="translate(206, 138)">
+            <path d="M 4 44 C 4 6, 66 6, 66 44 Z" fill="#d9a166" stroke="#3d2610" stroke-width="2.2"/>
+            <circle cx="22" cy="14" r="3.5" fill="#e53935"/>
+            <circle cx="46" cy="14" r="3.5" fill="#fdd835"/>
+            <path d="M 12 17 Q 22 7 34 14 Q 46 7 58 18" stroke="#4d7a2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="24" cy="25" r="2.5" fill="#111"/>
+            <circle cx="40" cy="25" r="2.5" fill="#111"/>
+            <path class="taco-mouth" d="M 23 34 Q 31 33 39 31" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Frente e lateral da caixa -->
+        <rect x="74" y="175" width="88" height="192" fill="#76b4bd" />
+        <rect x="162" y="175" width="142" height="192" fill="#9bd9e2" />
+        <polygon points="162,175 304,175 280,252 194,252" fill="#ffffff" />
+
+        <text x="118" y="232" text-anchor="middle" fill="#a8e8f0" font-family="Impact, Arial Black, sans-serif" font-size="27" letter-spacing="1">TINY</text>
+        <text x="118" y="260" text-anchor="middle" fill="#a8e8f0" font-family="Impact, Arial Black, sans-serif" font-size="25" letter-spacing="0.5">TACOS</text>
+
+        <polygon points="118,274 125,288 140,285 133,299 144,310 129,314 130,329 118,320 106,329 107,314 92,310 103,299 96,285 111,288" fill="#f7cf28" />
+
+        <!-- Rosto da Caixa -->
+        <g id="boxFace">
+          <line id="browL" x1="194" y1="268" x2="232" y2="274" stroke="#111" stroke-width="4.5" stroke-linecap="round" />
+          <line id="browR" x1="242" y1="274" x2="288" y2="266" stroke="#111" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="215" cy="279" r="3.8" fill="#111" />
+          <circle cx="261" cy="278" r="3.8" fill="#111" />
+          <path id="boxMouth" d="M 198 318 Q 240 317 282 316" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="controls">
+    <button id="btnAllOut">Sair todos da caixa!</button>
+    <button id="btnFlip">Dar mortal!</button>
+    <button id="btnHide">Voltar para dentro</button>
+  </div>
+  <div class="hint">Clica diretamente em cada Tiny Taco para brincar com ele!</div>
+
+  <script>
+    const tacos = [
+      document.getElementById('taco1'),
+      document.getElementById('taco2'),
+      document.getElementById('taco3')
+    ];
+    const boxGroup = document.getElementById('boxGroup');
+    const boxMouth = document.getElementById('boxMouth');
+    const browL = document.getElementById('browL');
+    const browR = document.getElementById('browR');
+    const speech = document.getElementById('speech');
+    const pill = document.getElementById('pill');
+
+    const falasTacos = [
+      "Taco 1: Wheee! Ar fresco!",
+      "Taco 2: Olá mundo!",
+      "Taco 3: Não nos comas!",
+      "Tiny Tacos: Somos minúsculos!",
+      "Taco 1: Dá-me mais salsa!",
+      "Taco 2: A caixa está rabugenta hoje..."
+    ];
+
+    let speechTimeout;
+    function say(text) {
+      speech.textContent = text;
+      speech.classList.add('show');
+      clearTimeout(speechTimeout);
+      speechTimeout = setTimeout(() => {
+        speech.classList.remove('show');
+      }, 1800);
+    }
+
+    function updateBoxMood() {
+      const poppedCount = tacos.filter(t => t.classList.contains('popped')).length;
+      if (poppedCount === 0) {
+        // Neutra / chateada
+        browL.setAttribute('y1', '268'); browL.setAttribute('y2', '274');
+        browR.setAttribute('y1', '274'); browR.setAttribute('y2', '266');
+        boxMouth.setAttribute('d', 'M 198 318 Q 240 317 282 316');
+      } else if (poppedCount === 3) {
+        // Muito irritada por saírem todos
+        browL.setAttribute('y1', '262'); browL.setAttribute('y2', '276');
+        browR.setAttribute('y1', '276'); browR.setAttribute('y2', '260');
+        boxMouth.setAttribute('d', 'M 198 326 Q 240 308 282 326');
+        boxGroup.classList.remove('box-shake');
+        void boxGroup.offsetWidth;
+        boxGroup.classList.add('box-shake');
+      } else {
+        // Desconfiada
+        browL.setAttribute('y1', '265'); browL.setAttribute('y2', '275');
+        browR.setAttribute('y1', '275'); browR.setAttribute('y2', '264');
+        boxMouth.setAttribute('d', 'M 198 320 Q 240 314 282 320');
+      }
+    }
+
+    tacos.forEach((taco, index) => {
+      taco.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isPopped = taco.classList.toggle('popped');
+        const mouth = taco.querySelector('.taco-mouth');
+
+        if (isPopped) {
+          mouth.setAttribute('d', 'M 23 30 Q 32 42 41 30 Z');
+          mouth.setAttribute('fill', '#fff');
+          say(falasTacos[(index + Math.floor(Math.random() * 3)) % falasTacos.length]);
+        } else {
+          mouth.setAttribute('d', 'M 22 32 Q 30 32 37 31');
+          mouth.setAttribute('fill', 'none');
+          say(`Taco ${index + 1}: Vou me esconder!`);
+        }
+        updateBoxMood();
+      });
+    });
+
+    document.getElementById('btnAllOut').addEventListener('click', () => {
+      tacos.forEach(t => {
+        t.classList.add('popped');
+        const mouth = t.querySelector('.taco-mouth');
+        mouth.setAttribute('d', 'M 23 30 Q 32 42 41 30 Z');
+        mouth.setAttribute('fill', '#fff');
+      });
+      say("Tiny Tacos: LIBERDADE!! 🌮🌮🌮");
+      updateBoxMood();
+    });
+
+    document.getElementById('btnFlip').addEventListener('click', () => {
+      tacos.forEach(t => {
+        t.classList.add('popped');
+        t.classList.remove('spin');
+        void t.offsetWidth;
+        t.classList.add('spin');
+      });
+      say("Tiny Tacos: Mortal sincronizado!");
+      updateBoxMood();
+    });
+
+    document.getElementById('btnHide').addEventListener('click', () => {
+      tacos.forEach(t => {
+        t.classList.remove('popped', 'spin');
+        const mouth = t.querySelector('.taco-mouth');
+        mouth.setAttribute('d', 'M 22 32 Q 30 32 37 31');
+        mouth.setAttribute('fill', 'none');
+      });
+      say("Caixa: Finalmente sossego...");
+      updateBoxMood();
+    });
+
+    pill.addEventListener('click', () => {
+      say("Despacito Pill: ^‿^");
+    });
+  </script>
+</body>
+</html>
+
