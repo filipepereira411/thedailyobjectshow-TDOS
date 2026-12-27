@@ -8,7 +8,8 @@ Este repositório reúne num só site os conteúdos que antes estavam separados:
 - **Tiny Tacos:** https://tdos.vercel.app/tinytacos.html
 - **Caixa Chateada:** https://tdos.vercel.app/caixachateada.html
 - **Portal BFDI (extra):** https://tdos.vercel.app/tdos-portal_bfdi.html
-#Outros
+#
+Outros
 #
 Site 1: ?
 > Projetos anteriormente apresentados em separado (tdos / caixachateada / tinytacos) foram fundidos neste único site.
