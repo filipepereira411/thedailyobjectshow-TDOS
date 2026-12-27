@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tiny Tacos Interativos - Voz, Câmara & TTS</title>
+  <title>Brincar com os Tiny Tacos - TDOS</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,71 +22,45 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(to bottom, #b89eb8 0%, #b89eb8 65%, #f5dff2 65%, #f5dff2 100%);
       overflow: hidden;
-      padding: 18px 15px 25px;
-      position: relative;
-    }
-
-    /* Vídeo da Câmara no Fundo (opcional quando ativada) */
-    #camera-feed {
-      position: fixed;
-      top: 15px;
-      right: 15px;
-      width: 110px;
-      height: 145px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-      transform: scaleX(-1); /* Efeito espelho */
-      display: none;
-      z-index: 20;
-      background: #222;
+      padding: 25px 15px 35px;
     }
 
     /* Cabeçalho */
     header {
       text-align: center;
       z-index: 10;
-      max-width: 90%;
     }
 
     h1 {
       color: #ffffff;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       text-shadow: 0 2px 6px rgba(0,0,0,0.15);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .speech-bubble {
       display: inline-block;
       background: #ffffff;
       color: #222;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 22px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.05rem;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       transition: transform 0.2s ease;
-    }
-
-    .status-bar {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: #fff;
-      font-weight: 600;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
 
     /* Palco Principal */
     .stage {
       position: relative;
       width: 340px;
-      height: 300px;
+      height: 320px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
     }
 
+    /* Caixa dos Tiny Tacos */
     .box-wrapper {
       position: relative;
       width: 220px;
@@ -101,21 +75,24 @@
       height: 55px;
       cursor: pointer;
       transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 1;
+      z-index: 1; /* Dentro da caixa fica atrás da frente */
     }
 
     .taco.outside {
-      z-index: 5;
+      z-index: 5; /* Fora da caixa fica à frente */
     }
 
-    #taco-1 { left: 145px; top: 68px; }
-    #taco-2 { left: 185px; top: 68px; }
-    #taco-3 { left: 225px; top: 68px; }
+    /* Posições DENTRO da caixa */
+    #taco-1 { left: 145px; top: 88px; }
+    #taco-2 { left: 185px; top: 88px; }
+    #taco-3 { left: 225px; top: 88px; }
 
-    #taco-1.outside { left: 25px; top: 225px; }
-    #taco-2.outside { left: 140px; top: 235px; }
-    #taco-3.outside { left: 255px; top: 225px; }
+    /* Posições FORA da caixa (no chão) */
+    #taco-1.outside { left: 25px; top: 245px; }
+    #taco-2.outside { left: 140px; top: 255px; }
+    #taco-3.outside { left: 255px; top: 245px; }
 
+    /* Animação Dar Mortal */
     @keyframes flip {
       0% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-110px) rotate(180deg); }
@@ -126,6 +103,7 @@
       animation: flip 0.7s ease-in-out;
     }
 
+    /* Animação de Salto ao clicar no Taco */
     @keyframes hop {
       0%, 100% { transform: translateY(0) scale(1); }
       40% { transform: translateY(-28px) scale(1.08); }
@@ -140,72 +118,70 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       z-index: 10;
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
     }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     button {
       background: #ffffff;
       color: #222;
       border: none;
-      padding: 10px 14px;
-      border-radius: 22px;
+      padding: 11px 16px;
+      border-radius: 25px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      background: #fff9d6;
     }
 
     button:active {
       transform: scale(0.94);
     }
 
-    button.active-media {
-      background: #ffeb66;
-      color: #111;
-      box-shadow: 0 0 0 2px #f5b800;
-    }
-
     .hint {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: #5a445a;
       font-weight: 600;
       text-align: center;
-      margin-top: 2px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Janela da Câmara -->
-  <video id="camera-feed" autoplay playsinline muted></video>
-
   <header>
-    <h1>Tiny Tacos TDOS</h1>
+    <h1>Brincar com os Tiny Tacos</h1>
     <div id="speech" class="speech-bubble">Olá! Somos os Tiny Tacos!</div>
-    <div id="status" class="status-bar">TTS Ativo • Micro e Câmara desligados</div>
   </header>
 
   <div class="stage">
+    
     <!-- TACO 1 -->
     <div id="taco-1" class="taco" onclick="clicarTaco(1)">
       <svg viewBox="0 0 60 60" width="58" height="55">
+        <!-- Pernas -->
         <line x1="22" y1="36" x2="22" y2="52" stroke="#111" stroke-width="2.5"/>
         <ellipse cx="19" cy="52" rx="4.5" ry="2.2" fill="#111"/>
         <line x1="38" y1="36" x2="38" y2="52" stroke="#111" stroke-width="2.5"/>
         <ellipse cx="41" cy="52" rx="4.5" ry="2.2" fill="#111"/>
+        <!-- Corpo do Taco -->
         <path d="M 6 36 A 24 24 0 0 1 54 36 Z" fill="#d99b52" stroke="#5a3818" stroke-width="2.5"/>
+        <!-- Alface -->
         <path d="M 10 25 Q 20 17 30 24 Q 40 17 50 25" fill="none" stroke="#48a842" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Rosto Feliz -->
         <circle cx="23" cy="27" r="2.2" fill="#111"/>
         <circle cx="37" cy="27" r="2.2" fill="#111"/>
         <path d="M 25 31 Q 30 36 35 31" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
@@ -242,42 +218,45 @@
       </svg>
     </div>
 
-    <!-- CAIXA -->
+    <!-- CAIXA DOS TINY TACOS -->
     <div class="box-wrapper">
       <svg width="220" height="230" viewBox="0 0 240 250">
+        <!-- Fundo interior da caixa (fica atrás dos tacos) -->
         <rect x="95" y="65" width="135" height="45" fill="#e8f3f5"/>
+
+        <!-- Lado Esquerdo da Caixa -->
         <rect x="15" y="65" width="80" height="125" fill="#7bbbc7"/>
         <text x="55" y="102" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="1">TINY</text>
         <text x="55" y="122" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="1">TACOS</text>
+
+        <!-- Estrela Amarela -->
         <polygon points="55,135 61,147 74,145 67,156 76,166 63,167 60,180 51,170 39,175 43,162 32,155 45,150" fill="#f7d336"/>
+
+        <!-- Frente da Caixa -->
         <polygon points="95,65 125,105 200,105 230,65 230,190 95,190" fill="#9cd3de"/>
+
+        <!-- Rosto Simpático da Caixa -->
         <circle cx="135" cy="132" r="3.5" fill="#111"/>
         <circle cx="190" cy="132" r="3.5" fill="#111"/>
         <path d="M 148 152 Q 162 164 176 152" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- Pernas da Caixa -->
         <line x1="128" y1="190" x2="128" y2="232" stroke="#111" stroke-width="4"/>
         <ellipse cx="121" cy="232" rx="9" ry="4" fill="#111"/>
         <line x1="175" y1="190" x2="175" y2="232" stroke="#111" stroke-width="4"/>
         <ellipse cx="182" cy="232" rx="9" ry="4" fill="#111"/>
       </svg>
     </div>
+
   </div>
 
   <div class="controls">
-    <!-- Botões de Ação -->
     <div class="btn-group">
-      <button onclick="sairDaCaixa()">Sair todos!</button>
+      <button onclick="sairDaCaixa()">Sair todos da caixa!</button>
       <button onclick="darMortal()">Dar mortal!</button>
-      <button onclick="voltarParaDentro()">Voltar</button>
+      <button onclick="voltarParaDentro()">Voltar para dentro</button>
     </div>
-
-    <!-- Botões de Hardware (TTS, Micro, Câmara) -->
-    <div class="btn-group">
-      <button id="btn-tts" class="active-media" onclick="alternarTTS()">🔊 Voz TTS: ON</button>
-      <button id="btn-mic" onclick="alternarMicrofone()">🎤 Microfone</button>
-      <button id="btn-cam" onclick="alternarCamara()">📷 Câmara</button>
-    </div>
-
-    <p class="hint">Com o microfone ligado, diz: "sair", "mortal", "voltar" ou "olá"!</p>
+    <p class="hint">Clica diretamente em cada Tiny Taco para brincar com ele!</p>
   </div>
 
   <script>
@@ -287,15 +266,7 @@
       document.getElementById('taco-3')
     ];
     const speech = document.getElementById('speech');
-    const statusText = document.getElementById('status');
-    const videoEl = document.getElementById('camera-feed');
-
     let estaoFora = false;
-    let ttsAtivo = true;
-    let micAtivo = false;
-    let camAtiva = false;
-    let mediaStreamCam = null;
-    let recognition = null;
 
     const falasTacos = [
       "Yaaay! Olá!",
@@ -306,7 +277,46 @@
       "Wheeeee!"
     ];
 
-    function atualizarStatus() {
-      statusText.textContent = `TTS: ${ttsAtivo ? 'ON' : 'OFF'} • Micro: ${micAtivo ? 'ON' : 'OFF'} • Câmara: ${camAtiva ? 'ON' : 'OFF'}`;
+    function falar(texto) {
+      speech.textContent = texto;
+      speech.style.transform = "scale(1.06)";
+      setTimeout(() => {
+        speech.style.transform = "scale(1)";
+      }, 150);
     }
 
+    function sairDaCaixa() {
+      estaoFora = true;
+      tacos.forEach((taco, i) => {
+        setTimeout(() => {
+          taco.classList.add('outside');
+        }, i * 100);
+      });
+      falar("Saímos todos da caixa!");
+    }
+
+    function darMortal() {
+      if (!estaoFora) {
+        sairDaCaixa();
+        setTimeout(executarMortal, 500);
+      } else {
+        executarMortal();
+      }
+    }
+
+    function executarMortal() {
+      tacos.forEach((taco, i) => {
+        taco.classList.remove('doing-flip');
+        void taco.offsetWidth;
+        setTimeout(() => {
+          taco.classList.add('doing-flip');
+        }, i * 120);
+      });
+      falar("Uau! Mortal perfeito!");
+    }
+
+    function voltarParaDentro() {
+      estaoFora = false;
+      tacos.forEach((taco, i) => {
+        setTimeout(() => {
+          taco.classList.remove('outside');
